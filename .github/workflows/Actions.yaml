@@ -37,6 +37,13 @@ jobs:
       - name: Run Linter
         run: npm run lint
 
+      - name: create artifacts
+        uses: actions/upload-artifacts@v4
+        with: 
+          name: react-build
+          path: dist/
+          retention-days: 7
+          
       # Step 5: Build React App
       - name: Build Application
         run: npm run build
