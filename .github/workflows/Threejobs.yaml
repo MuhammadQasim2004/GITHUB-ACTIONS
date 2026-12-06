@@ -82,28 +82,13 @@ jobs:
 
     needs: [eslint, build, artifact]
 
-    env:
-      VERCEL_TOKEN: ${{ secrets.REACT_APP }}
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-
     steps:
-      - name: Checkout Code
+      - name: checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: "Install Vercel cli"
+        run: npm Install --global Vercel
 
-      - name: Install Vercel CLI
-        run: npm install --global vercel
-
-      - name: Pull Vercel Project Settings
-        run: vercel pull --yes --environment=production --token=$VERCEL_TOKEN
-
-      - name: Build Vercel Project
-        run: vercel build --prod --token=$VERCEL_TOKEN
-
-      - name: Deploy to Vercel
-        run: vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+      - name: deployment on Vercel
+        run: vercel --prod --yes --token="${{secrets.REACT_APP}}"
+        
