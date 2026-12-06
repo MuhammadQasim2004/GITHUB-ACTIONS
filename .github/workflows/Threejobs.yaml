@@ -1,11 +1,12 @@
 
-name: React App CI pipeline
+name: React App CI Pipeline
 
 on:
   workflow_dispatch:
 
 jobs:
 
+  # Job 1: ESLint Check
   eslint:
     name: ESLint Check
     runs-on: ubuntu-latest
@@ -25,6 +26,8 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+
+  # Job 2: Build React Application
   build:
     name: Build Application
     runs-on: ubuntu-latest
@@ -50,6 +53,8 @@ jobs:
           name: react-build
           path: dist/
 
+
+  # Job 3: Verify Artifact
   artifact:
     name: Verify Artifact
     runs-on: ubuntu-latest
