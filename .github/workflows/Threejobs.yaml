@@ -1,8 +1,11 @@
 
 name: React App CI Pipeline
 
+# Trigger workflow automatically on push
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
 
