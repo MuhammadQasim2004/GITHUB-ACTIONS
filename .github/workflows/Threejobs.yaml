@@ -83,11 +83,11 @@ jobs:
     needs: [eslint, build, artifact]
 
     steps:
-      - name: checkout
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: "Install Vercel cli"
-        run: npm install --global Vercel
+      - name: Install Vercel CLI
+        run: npm install --global vercel
 
-      - name: deployment on Vercel
-        run: vercel --prod --yes --token="${{secrets.REACT_APP}}"
+      - name: Deploy to Vercel
+        run: vercel --prod --yes --token="${{ secrets.REACT_APP }}"
