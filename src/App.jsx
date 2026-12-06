@@ -1,62 +1,61 @@
-
-import './App.css'
-
+import "./App.css";
+import profileImg from "./assets/Qasim-image.jpg";
 const skills = [
-  'React.js',
-  'JavaScript',
-  'HTML5',
-  'CSS3',
-  'Tailwind CSS',
-  'Bootstrap',
-  'Node.js',
-  'Express.js',
-  'MySQL',
-  'REST APIs',
-  'Git & GitHub',
-  'Responsive Design',
-]
+  "React.js",
+  "JavaScript",
+  "HTML5",
+  "CSS3",
+  "Tailwind CSS",
+  "Bootstrap",
+  "Node.js",
+  "Express.js",
+  "MySQL",
+  "REST APIs",
+  "Git & GitHub",
+  "Responsive Design",
+];
 
 const projects = [
   {
-    title: 'Point of Sale (POS) Management System',
+    title: "Point of Sale (POS) Management System",
     description:
-      'A full-stack shop management system with product, customer, user, and sales modules. Includes authentication, CRUD operations, search, filtering, reporting, and MySQL database integration.',
-    technologies: 'React · Tailwind CSS · Node.js · Express · MySQL',
+      "A full-stack shop management system with product, customer, user, and sales modules. Includes authentication, CRUD operations, search, filtering, reporting, and MySQL database integration.",
+    technologies: "React · Tailwind CSS · Node.js · Express · MySQL",
   },
   {
-    title: 'Student Management System',
+    title: "Student Management System",
     description:
-      'A web application for managing student enrollment, departments, and courses, with authentication, CRUD operations, search, and database integration.',
-    technologies: 'React · Node.js · Express · MySQL · Sequelize',
+      "A web application for managing student enrollment, departments, and courses, with authentication, CRUD operations, search, and database integration.",
+    technologies: "React · Node.js · Express · MySQL · Sequelize",
   },
   {
-    title: 'Dice Game',
+    title: "Dice Game",
     description:
-      'An interactive React game featuring random dice rolls, score updates, reusable components, and a responsive user interface.',
-    technologies: 'React · JavaScript · CSS',
+      "An interactive React game featuring random dice rolls, score updates, reusable components, and a responsive user interface.",
+    technologies: "React · JavaScript · CSS",
   },
-]
+];
 
 const experiences = [
   {
-    company: 'SafeX Solutions',
-    role: 'Remote Intern',
+    company: "SafeX Solutions",
+    role: "Remote Intern",
     description:
-      'Gained practical experience in a professional software development environment and improved technical and problem-solving skills.',
+      "Gained practical experience in a professional software development environment and improved technical and problem-solving skills.",
   },
   {
-    company: 'Alkhidmat Foundation',
-    role: 'Volunteer Management Intern',
+    company: "Alkhidmat Foundation",
+    role: "Volunteer Management Intern",
     description:
-      'Worked with the Volunteer Management Department and gained experience in coordination, communication, and organizational tasks.',
+      "Worked with the Volunteer Management Department and gained experience in coordination, communication, and organizational tasks.",
   },
   {
-    company: 'NAVTTC',
-    role: 'Web Development Trainee',
+    company: "NAVTTC",
+    role: "Web Development Trainee",
     description:
-      'Completed practical training in HTML, CSS, JavaScript, Bootstrap, responsive web design, and web development projects.',
+      "Completed practical training in HTML, CSS, JavaScript, Bootstrap, responsive web design, and web development projects.",
   },
-]
+];
 
 function App() {
   return (
@@ -87,8 +86,8 @@ function App() {
 
           <p className="hero-description">
             A Software Engineering graduate passionate about web development,
-            building practical applications, and learning new technologies.
-            I enjoy turning ideas into useful digital solutions.
+            building practical applications, and learning new technologies. I
+            enjoy turning ideas into useful digital solutions.
           </p>
 
           <div className="hero-buttons">
@@ -119,9 +118,15 @@ function App() {
         </div>
 
         <div className="hero-card">
-          <div className="profile-circle">MQ</div>
+          <img
+            src={profileImg}
+            alt="Muhammad Qasim"
+            className="profile-image"
+          />
+
           <h3>Muhammad Qasim</h3>
           <p>Software Engineer</p>
+
           <div className="availability">Open to opportunities</div>
         </div>
       </section>
@@ -137,13 +142,12 @@ function App() {
           such as React, Node.js, Express.js, and MySQL.
           <br />
           <br />
-          I have developed academic and personal projects, including a Point
-          of Sale Management System and a Student Management System. Through
-          my internships and training, I have also developed communication,
+          I have developed academic and personal projects, including a Point of
+          Sale Management System and a Student Management System. Through my
+          internships and training, I have also developed communication,
           teamwork, and problem-solving skills.
           <br />
-          <br />
-          I am continuously improving my development skills and exploring
+          <br />I am continuously improving my development skills and exploring
           DevOps technologies.
         </p>
 
@@ -185,8 +189,8 @@ function App() {
         <div className="additional-skills">
           <h3>Other Skills</h3>
           <p>
-            Microsoft Office · MS Word · MS Excel · PowerPoint ·
-            Documentation · Data Entry · Communication · Teamwork
+            Microsoft Office · MS Word · MS Excel · PowerPoint · Documentation ·
+            Data Entry · Communication · Teamwork
           </p>
         </div>
       </section>
@@ -205,9 +209,7 @@ function App() {
               <div className="project-icon">&lt;/&gt;</div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
-              <div className="technology-list">
-                {project.technologies}
-              </div>
+              <div className="technology-list">{project.technologies}</div>
             </article>
           ))}
         </div>
@@ -274,12 +276,10 @@ function App() {
       </section>
 
       <footer className="footer">
-        <p>
-          © {new Date().getFullYear()} Muhammad Qasim. Built with React.
-        </p>
+        <p>© {new Date().getFullYear()} Muhammad Qasim. Built with React.</p>
       </footer>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

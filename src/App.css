@@ -692,3 +692,14 @@ main {
     font-size: 11px;
   }
 }
+
+
+
+.profile-image {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #00d9ff;
+  margin-bottom: 15px;
+}
