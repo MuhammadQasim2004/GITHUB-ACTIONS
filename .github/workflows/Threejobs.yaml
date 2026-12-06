@@ -1,27 +1,31 @@
+
 name: React App CI pipeline
 
-on: 
+on:
   workflow_dispatch:
 
 jobs:
 
-  eslint job: 
-    name: ESLint checkout
+  eslint:
+    name: ESLint Check
     runs-on: ubuntu-latest
 
     steps:
-      - name: checkout Code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      
-      - name: install dependencies
+
+      - name: Install Dependencies
         run: npm ci
 
       - name: Run ESLint
         run: npm run lint
 
-  build job: 
+  build:
     name: Build Application
     runs-on: ubuntu-latest
 
@@ -31,7 +35,7 @@ jobs:
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
-        with: 
+        with:
           node-version: 22
 
       - name: Install Dependencies
@@ -39,25 +43,25 @@ jobs:
 
       - name: Build Project
         run: npm run build
-      
-      - name: upload Build artifacts
-        uses: actions/upload-artifacts@v4
-        with: 
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
           name: react-build
           path: dist/
 
-  artifact job:
-    name: Verify artifact
+  artifact:
+    name: Verify Artifact
     runs-on: ubuntu-latest
 
     needs: [eslint, build]
 
-    steps: 
-      name: Download Build artifact
-      uses: actions/download-artifact@v4
-      with: 
-        name: react-build
-        path: dist/
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: react-build
+          path: dist/
 
-        name: Verify build files
+      - name: Verify Build Files
         run: ls -la dist/
