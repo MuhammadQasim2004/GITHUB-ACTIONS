@@ -3,9 +3,7 @@ name: React App CI
 
 # When should this workflow run?
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
   pull_request:
     branches:
